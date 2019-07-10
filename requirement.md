@@ -2,13 +2,13 @@
 <!-- vim-markdown-toc GFM -->
 
 * [1 背景和目的](#1-背景和目的)
-    * [1.1 Pine-agent 要解决的问题](#11-pine-agent-要解决的问题)
+    * [1.1 yiqiu-agent 要解决的问题](#11-yiqiu-agent-要解决的问题)
         * [应用类型和架构不同](#应用类型和架构不同)
         * [应用组件代码打包不同](#应用组件代码打包不同)
         * [目标部署环境不同](#目标部署环境不同)
         * [部署过程要求不同](#部署过程要求不同)
         * [其他](#其他)
-* [2 Pine-agent 设计原理和思想](#2-pine-agent-设计原理和思想)
+* [2 yiqiu-agent 设计原理和思想](#2-yiqiu-agent-设计原理和思想)
     * [2.1 针对 SOA 设计，灵活通用，局部独立部署](#21-针对-soa-设计灵活通用局部独立部署)
     * [2.2 应用代码与部署脚本是一体的](#22-应用代码与部署脚本是一体的)
     * [2.3 基于事件的流程](#23-基于事件的流程)
@@ -20,9 +20,9 @@
 <!-- vim-markdown-toc -->
 
 ## 1 背景和目的
-### 1.1 Pine-agent 要解决的问题
+### 1.1 yiqiu-agent 要解决的问题
 
-Pine-agent 要解决的问题和 AWS CodeDeploy 类似,在基于 AWS CodeDeploy 之上，Pine-agent 还需要管理服务的升级，以及配置变更，日志管理
+yiqiu-agent 要解决的问题和 AWS CodeDeploy 类似,在基于 AWS CodeDeploy 之上，yiqiu-agent 还需要管理服务的升级，以及配置变更，日志管理
 
 #### 应用类型和架构不同
 
@@ -61,7 +61,7 @@ Pine-agent 要解决的问题和 AWS CodeDeploy 类似,在基于 AWS CodeDeploy 
 > * 日志管理
 >   * 切割日志和清理日志
 
-## 2 Pine-agent 设计原理和思想
+## 2 yiqiu-agent 设计原理和思想
 ### 2.1 针对 SOA 设计，灵活通用，局部独立部署
 
 将大系统分解为多个 SOA 服务，通过部署分解后的 SOA 服务来处理整个系统的部署。
@@ -78,7 +78,7 @@ Pine-agent 要解决的问题和 AWS CodeDeploy 类似,在基于 AWS CodeDeploy 
 
 #### 部署流程
 
-![snap](https://github.com/meetbill/butterfly/blob/master/images/deploy_flow.png)
+![snap](https://github.com/meetbill/yiqiu-agent/blob/master/images/deploy_flow.png)
 
 在接口定义中，定义多个部署文件拷贝源目标部署映射 (files -> source-> destination)
     
@@ -99,3 +99,4 @@ Pine-agent 要解决的问题和 AWS CodeDeploy 类似,在基于 AWS CodeDeploy 
 > * 类 aws-codedeploy: https://github.com/meanstrong/deploy4s
 > * [剖析 AWS CodeDeploy](https://infoq.cn/article/analysis-of-aws-codedeploy)
 >    * [构建独立部署系统，从部署规范开始](http://blog.fit2cloud.com/2016/04/16/deployment-standard.html)
+
