@@ -14,5 +14,7 @@ Charm 也就是 Osp 的 program
 数百个常用的开源应用程序都有可用的 Charm，例如MySQL、MongoDB等。
 
 https://charmhub.io/
+# 5 Charm 框架
+https://github.com/canonical/operator
 
 
