@@ -48,6 +48,36 @@ Juju 3.0+ 默认使用基于 Raft 协议的分布式 SQLite（即 Dqlite）作�
 ```
 juju 2.9&3.6 均为长期维护版本，使用2.9 的代码分析下内部存储的元数据
 ```
+https://github.com/juju/juju/tree/increment-to-2.9.54 
+
+## 8.1 `domain/[模块]/state/`
+Juju 采用“领域驱动设计（DDD）”重构后，将不同业务维度的数据模型/状态管理逻辑，拆分到 `domain` 下的对应子模块中，每个子模块的 `state/` 目录就是该领域的数据模型核心，包含：
+- `types.go`：该领域核心数据结构（模型字段、枚举、常量）的定义（最核心的“数据模型”文件）；
+- `state.go`：该领域数据模型的持久化、查询、更新等操作逻辑；
+- 其他 `.go` 文件：该领域模型的扩展功能（如 watcher、migration、测试文件等）。
+
+## 8.2 各核心业务领域的数据模型位置
+| 核心模型 | 位置（数据模型+操作）| 核心文件 |
+|----------------------|---------------------------------------------|-----------------------|
+| Model（模型）| `juju/domain/model/state/`                  | `types.go`/`state.go` |
+| Controller（控制器） | `juju/domain/controller/state/`             | `types.go`/`state.go` |
+| Application（应用）| `juju/domain/application/state/`           | `types.go`/`state.go` |
+| Unit（单元）| `juju/domain/unitstate/state/`              | `types.go`/`state.go` |
+| Machine（机器）| `juju/domain/machine/state/`                | `types.go`/`state.go` |
+| Relation（关系）| `juju/domain/relation/state/`               | `types.go`/`state.go` |
+| Storage（存储）| `juju/domain/storage/state/`                | `types.go`/`state.go` |
+| Network（网络）| `juju/domain/network/state/`                | `types.go`/`state.go` |
+
+## 8.3 快速定位数据模型的关键规则
+1. **所有领域的核心数据结构都在 `types.go`**：  
+   比如要找“应用模型”的字段定义，直接看 `juju/domain/application/state/types.go`；要找“机器模型”的定义，看 `juju/domain/machine/state/types.go`。
+2. **数据模型的操作逻辑在 `state.go`**：  
+   `state.go` 中封装了对应模型的 CRUD（创建/查询/更新/删除）、持久化（对接数据库）、事件监听等逻辑，是模型“行为”的实现。
+3. **通用/顶层模型拆分到专属 domain**：  
+   - 模型配置：`juju/domain/modelconfig/state/`  
+   - 控制器配置：`juju/domain/controllerconfig/state/`  
+   - 跨模型关系：`juju/domain/crossmodelrelation/state/`  
+
 
 
 
