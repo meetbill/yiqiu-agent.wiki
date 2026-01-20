@@ -81,6 +81,19 @@ Juju 采用“领域驱动设计（DDD）”重构后，将不同业务维度的
 * 领域拆分：domain/[业务域] 是核心，每个业务域下的 types.go 定义该域的核心数据模型（如 UnitEndpointPortRange），依赖 core/ 的通用抽象；
 * 分层解耦：core/ 定义抽象接口，domain/ 实现业务逻辑，api//apiserver/ 对外暴露能力，internal/ 封装底层细节；
 * 通用化抽象：如 core/network/PortRange 是全项目通用的端口范围抽象，domain/port 基于此封装 “单元 - 端点 - 端口” 的业务逻辑。
+```
+外部调用方（CLI/第三方工具）
+    ↓（发起 HTTP/RPC 请求）
+juju/api/ （API 客户端：封装请求、处理认证、建立连接）
+    ↓（转发请求到 API 服务器）
+juju/apiserver/ （API 服务器：路由、鉴权）
+    ↓（调用领域层逻辑）
+juju/domain/controller/service/ （控制器 Service：执行业务逻辑）
+    ↓（操作状态层）
+juju/domain/controller/state/ （控制器 State：持久化状态）
+    ↓（返回结果）
+反向流程：Service → apiserver → api → 调用方
+```
 
 
 
