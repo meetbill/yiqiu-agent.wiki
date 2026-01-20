@@ -37,5 +37,13 @@ https://documentation.ubuntu.com/juju/3.6/explanation/charming-history/
 1. **演进核心方向**：从早期的“标准化结构”到“事件驱动+复用”，再到“跨平台统一+生态化工具链”，逐步降低 Charm 开发门槛、提升复用性与适配性；
 2. **兼容性保障**：基于旧框架（服务框架、响应式框架）开发的 Charm 仍可正常运行，新框架不强制迁移；
 3. **当前推荐方案**：优先使用 `Ops Framework + Charmcraft` 组合开发新 Charm，是官方指定的标准方案。
+# 7 Juju 后端的元数据库
+## 7.1 MongoDB 数据库（Juju 2.x 及更早版本）：
+Juju 控制器内部运行一个 MongoDB 实例，所有模型的状态和元数据都持久化在此数据库中。
+## 7.2 Dqlite 数据库（从 Juju 3.0 开始默认使用）：
+Juju 3.0+ 默认使用基于 Raft 协议的分布式 SQLite（即 Dqlite）作为其状态存储后端。
+元数据（包括 charm 信息、应用拓扑、配置、状态等）都保存在控制器节点上的 Dqlite 数据库中。
+从4.0+ 开始将会完全去掉 MongoDB
+
 
 
